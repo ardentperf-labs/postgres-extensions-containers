@@ -22,13 +22,13 @@ metadata = {
     bookworm = {
       "18" = {
         // renovate: suite=bookworm-pgdg depName=postgresql-18-postgis-3
-        package = "3.7.0+dfsg-2.pgdg12+1"
+        package = "3.7.0+dfsg-3.pgdg12+1"
         // renovate: suite=bookworm-pgdg depName=postgresql-18-postgis-3 extractVersion=^(?<version>\d+\.\d+\.\d+)
         sql     = "3.7.0"
       }
       "19" = {
         // renovate: suite=bookworm-pgdg depName=postgresql-19-postgis-3
-        package = "3.7.0+dfsg-2.pgdg12+1"
+        package = "3.7.0+dfsg-3.pgdg12+1"
         // renovate: suite=bookworm-pgdg depName=postgresql-19-postgis-3 extractVersion=^(?<version>\d+\.\d+\.\d+)
         sql     = "3.7.0"
       }
@@ -36,13 +36,13 @@ metadata = {
     trixie = {
       "18" = {
         // renovate: suite=trixie-pgdg depName=postgresql-18-postgis-3
-        package = "3.7.0+dfsg-2.pgdg13+1"
+        package = "3.7.0+dfsg-3.pgdg13+1"
         // renovate: suite=trixie-pgdg depName=postgresql-18-postgis-3 extractVersion=^(?<version>\d+\.\d+\.\d+)
         sql     = "3.7.0"
       }
       "19" = {
         // renovate: suite=trixie-pgdg depName=postgresql-19-postgis-3
-        package = "3.7.0+dfsg-2.pgdg13+1"
+        package = "3.7.0+dfsg-3.pgdg13+1"
         // renovate: suite=trixie-pgdg depName=postgresql-19-postgis-3 extractVersion=^(?<version>\d+\.\d+\.\d+)
         sql     = "3.7.0"
       }
