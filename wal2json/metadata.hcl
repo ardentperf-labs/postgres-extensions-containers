@@ -22,13 +22,21 @@ metadata = {
     bookworm = {
       "18" = {
         // renovate: suite=bookworm-pgdg depName=postgresql-18-wal2json
-        package = "2.6-4.pgdg12+1"
+        package = "2.7-2.pgdg12+1"
+      }
+      "19" = {
+        // renovate: suite=bookworm-pgdg depName=postgresql-19-wal2json
+        package = "2.7-2.pgdg12+1"
       }
     }
     trixie = {
       "18" = {
         // renovate: suite=trixie-pgdg depName=postgresql-18-wal2json
-        package = "2.6-4.pgdg13+1"
+        package = "2.7-2.pgdg13+1"
+      }
+      "19" = {
+        // renovate: suite=trixie-pgdg depName=postgresql-19-wal2json
+        package = "2.7-2.pgdg13+1"
       }
     }
   }

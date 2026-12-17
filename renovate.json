@@ -33,11 +33,13 @@
         "**/README.md"
       ],
       "matchStrings": [
-        "#\\s*renovate:\\s*?(suite=(?<suite>.*?))?\\s*depName=(?<depName>.*?)?\\s*reference: ghcr.io\\/cloudnative-pg\\/[A-Za-z0-9_-]+:(?<currentValue>([0-9]\\.?)+)"
+        "#\\s*renovate:\\s*?(suite=(?<suite>.*?))?\\s*depName=(?<depName>.*?)?\\s*reference: ghcr.io\\/cloudnative-pg\\/[A-Za-z0-9_-]+:(?<currentValue>(?:[0-9]+-)?([0-9]\\.?)+)"
       ],
       "registryUrlTemplate": "https://download.postgresql.org/pub/repos/apt?suite={{#if suite}}{{suite}}{{else}}stable{{/if}}&components=main&binaryArch=amd64",
       "datasourceTemplate": "deb",
-      "extractVersionTemplate": "^(?<version>[^-+]+)"
+      "currentValueTemplate": "{{{replace '-' ':' currentValue}}}",
+      "extractVersionTemplate": "^(?<version>[^-+~]+)",
+      "autoReplaceStringTemplate": "{{{replace (replace '\\.' '\\.' (replace ':' '-' currentValue)) (replace ':' '-' newValue) replaceString}}}"
     },
     {
       "description": "updates the container image SQL version in the README.md files",
@@ -73,6 +75,19 @@
       "matchStrings": [
         "\\/\\/\\s+renovate: datasource=(?<datasource>[a-z-.]+?) depName=(?<depName>[^\\s]+?)(?: (?:packageName)=(?<packageName>[^\\s]+?))?(?: versioning=(?<versioning>[^\\s]+?))\\s+\\/\\/\\s+\\+default=[\\\"']?[^:]+?:(?<currentValue>[^@]+?)(@(?<currentDigest>sha256:[0-9a-f]+))?[\"']?\\s"
       ]
+    },
+    {
+      "description": "updates the engine version of the dagger modules",
+      "customType": "regex",
+      "managerFilePatterns": [
+        "dagger/**/dagger.json"
+      ],
+      "matchStrings": [
+        "\"engineVersion\":\\s*\"(?<currentValue>v[^\"]+)\""
+      ],
+      "datasourceTemplate": "github-tags",
+      "depNameTemplate": "dagger/dagger",
+      "versioningTemplate": "semver"
     }
   ],
   "packageRules": [
@@ -89,6 +104,15 @@
       ],
       "groupName": "all github action",
       "pinDigests": true
+    },
+    {
+      "matchDatasources": [
+        "github-tags"
+      ],
+      "matchPackageNames": [
+        "dagger/dagger"
+      ],
+      "groupName": "dagger"
     }
   ]
 }
